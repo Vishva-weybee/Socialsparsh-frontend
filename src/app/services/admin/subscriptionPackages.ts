@@ -24,6 +24,7 @@ export interface PackageIdResponse {
 }
 
 export interface Packages {
+  contact: string;
   renewalPlanId: null;
   isRenewal: boolean;
   id: number;

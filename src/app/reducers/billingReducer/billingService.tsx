@@ -48,7 +48,7 @@ export interface BillDetails {
   taxAmount: number;
   totalAmount: number;
   otherDetails: string;
-  automation?: number;
+  contact?: number;
 }
 
 export interface ModuleApps {

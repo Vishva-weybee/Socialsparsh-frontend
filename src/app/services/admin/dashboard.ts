@@ -14,7 +14,7 @@ export interface DashboardStats {
   cards: number;
   campaigns: number;
   aiCalls: number;
-  automations: number; // <--- Add this
+  contacts: number; // <--- Add this
   // Backend returns PascalCase, map them
   TotalUsers?: number;
   ActiveUsers?: number;

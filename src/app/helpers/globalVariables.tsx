@@ -31,7 +31,7 @@ import {
   cmsRelativePath,
   socialRelativePath,
   whatsAppRelativePath,
-  automationRelativePath, // Fixed: Added this to the main import block
+  contactRelativePath, // Fixed: Added this to the main import block
 } from "./relativePath";
 
 export interface appsInfoModel {
@@ -288,10 +288,10 @@ export const appsInfo: appsInfoModel[] = [
   },
   {
     id: 7,
-    name: "Automation",
+    name: "Contact",
     logo: "/media/appIcons/Automation.svg",
-    route: `${automationRelativePath("dashboard")}`,
-    app: "automation",
+    route: `${contactRelativePath("dashboard")}`,
+    app: "contact",
     tabs: [
       {
         name: "Dashboard",
@@ -302,7 +302,7 @@ export const appsInfo: appsInfoModel[] = [
           />
         ),
         iconPath: "/media/icons/duotune/general/gen001.svg",
-        path: automationRelativePath("dashboard"),
+        path: contactRelativePath("dashboard"),
         activeTab: "dashboard",
       },
       {
@@ -314,7 +314,7 @@ export const appsInfo: appsInfoModel[] = [
           />
         ),
         iconPath: "/media/icons/duotune/general/gen019.svg",
-        path: automationRelativePath("dashboard"),
+        path: contactRelativePath("dashboard"),
         activeTab: "workflows",
       },
     ],

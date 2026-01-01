@@ -506,7 +506,7 @@ const AddEditUserPlan: React.FC<AddBillModel> = ({
             card,
             campaignUsed,
             campaign,
-            automation,
+            contact,
             ...rest
           } = res;
           setInitialValues({
@@ -710,7 +710,7 @@ const AddEditUserPlan: React.FC<AddBillModel> = ({
           Card: getAssigned(values.apps, "Card"),
           Campaign: getAssigned(values.apps, "Campaign"),
           WhatsApp: getAssigned(values.apps, "WhatsApp"),
-          Automation: getAssigned(values.apps, "Automation"),
+          Contact: getAssigned(values.apps, "Contact"),
           userSubPlans:
             values.userSubPlans.length > 0
               ? values.userSubPlans.map((item) => {
@@ -722,7 +722,7 @@ const AddEditUserPlan: React.FC<AddBillModel> = ({
                     Card: getAssigned(item.apps, "Card"),
                     Campaign: getAssigned(item.apps, "Campaign"),
                     WhatsApp: getAssigned(item.apps, "WhatsApp"),
-                    Automation: getAssigned(values.apps, "Automation"),
+                    Contact: getAssigned(values.apps, "Contact"),
                     // price: item.discountedPrice,
                   };
                 })

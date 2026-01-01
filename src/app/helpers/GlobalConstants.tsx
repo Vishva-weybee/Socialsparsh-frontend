@@ -15,7 +15,7 @@ export const CAMPAIGN = "Campaign";
 export const WHATSAPP = "WhatsApp";
 export const PROFILE = "Profile";
 export const SETTINGS = "Settings";
-export const AUTOMATION = "Automation";
+export const CONTACT = "Contact";
 
 export const ITEMS_PER_PAGE_BOT = 9;
 export const ITEMS_PER_PAGE_CAMPAIGN = 9;

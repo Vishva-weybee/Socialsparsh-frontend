@@ -296,9 +296,9 @@ const AdminDashboard = () => {
         />
         {/* ADD THIS NEW CARD */}
         <StatCard
-          title="Automations"
-          value={stats?.automations || 0}
-          onClick={() => handleCardClick("manage/automation")}
+          title="Contacts"
+          value={stats?.contacts || 0}
+          onClick={() => handleCardClick("manage/contact")}
           colorScheme={cardColors[11]} // Using the new index from Step 1
           index={11}
         />

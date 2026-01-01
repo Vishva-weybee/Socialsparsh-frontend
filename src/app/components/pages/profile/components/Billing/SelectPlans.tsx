@@ -206,10 +206,10 @@ function SelectPlans({ isUser, details }: Props) {
 
                           <div className="d-flex align-items-center mb-5">
                             <span className="fw-semibold fs-6 text-gray-800 flex-grow-1 pe-3">
-                              Automation
+                              Contact
                             </span>
                             {/* @ts-ignore */}
-                            {pkg.automation ? pkg.automation : "-"}
+                            {pkg.contact ? pkg.contact : "-"}
                           </div>
                         </div>
                         <button

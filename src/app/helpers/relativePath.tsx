@@ -16,6 +16,6 @@ export const campaignRelativePath = (pathname: string) =>
 export const whatsAppRelativePath = (pathname: string) =>
   `/whatsapp/${pathname}`;
 
-export const automationRelativePath = (path: string) => `/automation/${path}`;
+export const contactRelativePath = (path: string) => `/contact/${path}`;
 
 export const homeRelativePath = () => `/home`;

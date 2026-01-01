@@ -36,7 +36,7 @@ interface FormValues {
   card: number | "";
   campaign: number | "";
   whatsapp: number | "";
-  automation: number | "";
+  contact: number | "";
 }
 let schema = yup.object().shape({
   name: yup.string().required("Name is Required"),
@@ -142,7 +142,7 @@ const AddPackage: React.FC<props> = ({ spData, getSubscriptionPlan }) => {
                   card: data?.data?.card || "",
                   campaign: data?.data?.campaign || "",
                   whatsapp: data?.data?.whatsapp || "",
-                  automation: data?.data?.automation || "",
+                  contact: data?.data?.contact || "",
                   isDefault: data?.data?.isDefault || false,
                   isRenewal: data?.data?.isRenewal || false,
                   renewalPlanId: data?.data?.renewalPlanId || "",
@@ -165,7 +165,7 @@ const AddPackage: React.FC<props> = ({ spData, getSubscriptionPlan }) => {
                   card: "",
                   campaign: "",
                   whatsapp: "",
-                  automation: "",
+                  contact: "",
                   isDefault: false,
                   isRenewal: false,
                   renewalPlanId: "",

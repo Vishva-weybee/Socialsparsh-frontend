@@ -1079,36 +1079,73 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
             ],
           },
 
-          // automation routes
+          // contact routes
+          // {
+          //   path: "/contact",
+          //   element: (
+          //     <ValidUser currentUser={currentUser}>
+          //       <ProtectedRoute role="User" module={7}>
+          //         <Suspense fallback={<Loader fullScreen />}>
+          //           {/* Reusing MasterLayout for now, you can create AutomationLayout later */}
+          //           <MasterLayout />
+          //         </Suspense>
+          //       </ProtectedRoute>
+          //     </ValidUser>
+          //   ),
+          //   children: [
+          //     {
+          //       path: "dashboard",
+          //       element: (
+          //         <div className="card p-10 m-5 shadow-sm">
+          //           <h1 className="fw-bold">Contact Dashboard</h1>
+          //           <p className="text-gray-500">
+          //             This module is currently under development.
+          //           </p>
+          //         </div>
+          //       ),
+          //     },
+          //     {
+          //       path: "*",
+          //       element: (
+          //         <Suspense fallback={<Loader fullScreen />}>
+          //           <ErrorsPage />
+          //         </Suspense>
+          //       ),
+          //     },
+          //   ],
+          // },
+
+          // Standalone Contact Route
+          // 1. Ensure GroupList is imported
+          // import GroupList from "../components/pages/whatsapp/contact/GroupList";
+
           {
-            path: "/automation",
+            path: "/contacts",
             element: (
               <ValidUser currentUser={currentUser}>
-                <ProtectedRoute role="User" module={7}>
+                <ProtectedRoute role="User" module={8}>
+                  {" "}
+                  {/* Your new Contact ID */}
                   <Suspense fallback={<Loader fullScreen />}>
-                    {/* Reusing MasterLayout for now, you can create AutomationLayout later */}
-                    <MasterLayout />
+                    <MasterLayout /> {/* This removes the WhatsApp sub-tabs */}
                   </Suspense>
                 </ProtectedRoute>
               </ValidUser>
             ),
             children: [
               {
-                path: "dashboard",
+                index: true, // This makes /contacts load the list
                 element: (
-                  <div className="card p-10 m-5 shadow-sm">
-                    <h1 className="fw-bold">Automation Dashboard</h1>
-                    <p className="text-gray-500">
-                      This module is currently under development.
-                    </p>
-                  </div>
+                  <Suspense fallback={<Loader fullScreen />}>
+                    <ContactList />
+                  </Suspense>
                 ),
               },
               {
-                path: "*",
+                path: "groups", // This makes /contacts/groups standalone too
                 element: (
                   <Suspense fallback={<Loader fullScreen />}>
-                    <ErrorsPage />
+                    <GroupList />
                   </Suspense>
                 ),
               },

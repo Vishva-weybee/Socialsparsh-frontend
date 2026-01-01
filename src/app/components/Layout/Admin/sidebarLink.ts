@@ -130,7 +130,7 @@ const sidebar_data: SidebarSection[] = [
         key: MANAGE_CAMPAIGN,
         name: "Campaigns",
       },
-      { name: "Automations", key: "automation-logs" },
+      { name: "Contacts", key: "contact-logs" },
     ],
   },
   // Group 4 - Chats & Reminders
