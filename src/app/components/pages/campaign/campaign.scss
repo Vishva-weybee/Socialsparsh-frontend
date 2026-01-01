@@ -1,0 +1,6 @@
+.campaign-img-wrapper {
+  @media screen and #{$break-sm-open} {
+    display: flex;
+    justify-content: center;
+  }
+}

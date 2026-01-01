@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "GG2C7NN7TY.com.socialsparsh.socialsparsh",
+        "paths": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "activitycontinuation": {
+    "apps": [
+      "GG2C7NN7TY.com.socialsparsh.socialsparsh"
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "GG2C7NN7TY.com.socialsparsh.socialsparsh"
+    ]
+  }
+}

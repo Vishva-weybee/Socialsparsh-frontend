@@ -1,0 +1,81 @@
+//
+// FormValidation Customization.  More info: https://formvalidation.io/
+//
+
+.fv-plugins-message-container {
+    margin-top: 0.3rem;
+
+    .fv-help-block {
+        color: var(--kt-danger);
+        font-size: 1rem;
+        font-weight: $font-weight-normal;
+    }
+
+    &.valid-feedback,
+    &.invalid-feedback {
+        display: block;
+        font-weight: $font-weight-normal;
+    }
+}
+
+.password-eye-container {
+    position: absolute;
+    right: 0;
+    top: 23px;
+}
+
+.reset-password-eye-button {
+    position: absolute;
+    right: 0;
+    top: 25px;
+
+    // @media screen and #{($break-md-close)} {
+    //     top: 45px;
+    // }
+
+}
+
+
+//New desgin
+.register-bg-img {
+    // max-height: 5rem;
+    display: block;
+    height: 100%;
+    overflow-y: hidden;
+}
+
+.sign-in-with-otp {
+    display: none;
+
+    @media screen and #{($break-sm-open)} {
+        display: block;
+    }
+}
+
+.sign-in-with-otp-phone {
+    display: none;
+
+    @media screen and #{($break-xs)} {
+        display: block;
+    }
+}
+
+.email-number-input,
+.phone-number-input {
+    margin-right: 1rem;
+}
+
+.link-primary {
+    color: #8B3DFF !important;
+}
+
+.btn-check:checked+.btn.btn-active-primary,
+.btn-check:active+.btn.btn-active-primary,
+.btn.btn-active-primary:focus:not(.btn-active),
+.btn.btn-active-primary:hover:not(.btn-active),
+.btn.btn-active-primary:active:not(.btn-active),
+.btn.btn-active-primary.active,
+.btn.btn-active-primary.show,
+.show>.btn.btn-active-primary {
+    background-color: #8B3DFF !important;
+}

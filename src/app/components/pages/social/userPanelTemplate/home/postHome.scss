@@ -1,0 +1,88 @@
+// POST Dashboard
+
+.dashboard-carousel {
+  @media screen and #{$break-sm-close} {
+    .react-multi-carousel-track {
+      overflow-y: scroll !important;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .react-multi-carousel-item {
+      width: 212px !important;
+    }
+    .react-multi-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  @media screen and #{$break-xs} {
+    .react-multi-carousel-item {
+      width: 142px !important;
+    }
+  }
+}
+
+.dashboard-carousel-item {
+  @media screen and #{$break-sm-close} {
+    width: 200px !important;
+  }
+  @media screen and #{$break-xs} {
+    width: 130px !important;
+  }
+}
+
+.dashboard-cat-title {
+  @include head3;
+  @media screen and #{$break-md-close} {
+    @include head4;
+  }
+  @media screen and #{$break-sm-close} {
+    @include head5;
+  }
+}
+
+.event-date-wrapper {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+
+  @media screen and #{$break-sm-close} {
+    top: 3px;
+    right: 3px;
+  }
+}
+
+.upcoming-event-images {
+  max-height: 325px;
+  max-width: 100%;
+  aspect-ratio: 3 / 3;
+
+  @media screen and #{$break-md-close} {
+    max-height: 100%;
+  }
+}
+
+// Category Listing on Dashboard
+
+.category-images {
+  max-width: 100%;
+  width: 100%;
+  aspect-ratio: 3/3;
+}
+
+.listitems-category {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  transition: all ease-out 300ms;
+}
+
+.category-list-container {
+  background-color: #9c04d0;
+  color: white;
+}
+
+.margin-55px {
+  margin-bottom: 54px;
+}

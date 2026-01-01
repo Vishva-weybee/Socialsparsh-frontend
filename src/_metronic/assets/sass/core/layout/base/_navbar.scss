@@ -1,0 +1,23 @@
+//
+// App Navbar
+//
+
+.app-navbar {
+    display: flex;
+    align-items: stretch;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+
+    .app-navbar-item {
+        display: flex;
+        align-items: center;
+    }
+
+    &.app-navbar-stretch {
+        .app-navbar-item {
+            align-items: stretch;
+        }
+    }
+}

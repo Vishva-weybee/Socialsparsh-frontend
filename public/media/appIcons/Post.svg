@@ -1,0 +1,10 @@
+<svg width="380" height="382" viewBox="0 0 380 382" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 370V10H370V250L290 170L170 290L130 250L10 370ZM10 370H152.528M210 332V372H370V332M290 333V221M290 221L350 281M290 221L230 281M130 90C107.909 90 90 107.909 90 130C90 152.091 107.909 170 130 170C152.091 170 170 152.091 170 130C170 107.909 152.091 90 130 90Z" stroke="url(#paint0_linear_23_37)" stroke-width="19" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="paint0_linear_23_37" x1="10" y1="191" x2="370" y2="191" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC18C"/>
+<stop offset="0.447917" stop-color="#EB63D4"/>
+<stop offset="0.703125" stop-color="#7D8DFF"/>
+</linearGradient>
+</defs>
+</svg>

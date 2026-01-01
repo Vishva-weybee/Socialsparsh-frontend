@@ -1,0 +1,22 @@
+.table-list-pagination-btn {
+    padding: 0.3rem 0.8rem;
+    margin: 0.2rem;
+    border-radius: 0.3rem;
+    border: none;
+    background: none;
+}
+
+.table-list-pagination-btn:hover{
+    z-index: 2;
+    color: #009ef7;
+    background-color: #f4f6fa;
+    border-color: transparent;
+    cursor: pointer;
+}
+
+.table-list-active {
+    background-color: var(--kt-primary) !important; 
+    color: white !important;
+    font-weight: bold;
+    font-size: 1rem;
+}

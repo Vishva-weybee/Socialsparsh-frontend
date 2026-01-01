@@ -1,0 +1,87 @@
+.submit-btn-parent {
+  @include py-4;
+}
+
+.input-focus-border-line:focus {
+  border: 1px solid var(--kt-primary) !important;
+  outline: none !important;
+}
+
+.form-heading {
+  display: flex;
+  justify-content: start !important;
+  @include head3;
+  // margin-top: $space-3;
+  margin-bottom: 16px;
+
+  @media screen and #{$break-lg-open} {
+    justify-content: center;
+  }
+}
+
+.form-container {
+  width: 100%;
+
+  @media screen and #{$break-sm-open} {
+    width: 80%;
+    margin: auto;
+  }
+
+  @media screen and #{$break-lg-open} {
+    width: 70%;
+    margin: auto;
+  }
+}
+
+.form-inside {
+  @include p--4;
+  background-color: white;
+
+  @media screen and #{$break-lg-open} {
+    @include px-6;
+    @include py-4;
+  }
+}
+
+.profile-tab-width {
+  min-width: fit-content;
+}
+
+.view-template-layout-img {
+  width: 200px;
+  height: 200px;
+
+  @media screen and #{$break-sm-open} {
+    width: 300px;
+    height: 300px;
+  }
+
+  @media screen and #{$break-lg-open} {
+    width: 400px;
+    height: 400px;
+  }
+
+  @media screen and #{$break-xl-open} {
+    width: 500px;
+    height: 500px;
+  }
+}
+
+.pop-up-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 110;
+}
+
+@media screen and #{$break-sm-close} {
+  .main-screen {
+    padding-bottom: 0 !important;
+  }
+}

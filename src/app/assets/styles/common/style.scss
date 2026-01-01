@@ -1,0 +1,65 @@
+
+.reminder {
+    /* Default position for small screens */
+    position: static;
+  }
+  
+  @media (min-width: 815px) {
+    .reminder{
+      /* Change the position for large screens */
+      position: absolute;
+     right:7%;
+    }   
+  }
+  .tooltip-container {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .image {
+    width: 20px;
+    height: auto;
+  
+    cursor: pointer; /* Optional, just for better UI */
+  }
+  
+  .tooltip-text {
+    display: none;
+    width: 110px;
+    background-color: #F5F8FA;
+    color: black;
+    text-align: center;
+    border-radius: 14px;
+    padding: 5px 0;
+    
+    /* Position the tooltip */
+    position: absolute;
+    z-index: 1;
+    bottom: 107%; /* Show above the text */
+    left: 100%;
+    margin-left: -80px;
+    
+    /* Tooltip arrow */
+    opacity: 0;
+    font-size: small;
+    transition: opacity 0.3s;
+  }
+  
+  .tooltip-container:hover .tooltip-text {
+    display: block;
+    opacity: 1;
+    font-style: small;
+  }
+
+  .whatsAppBody{
+    .ck-content p{
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .ck.ck-editor__editable_inline
+    {
+      padding-top: var(--ck-spacing-standard);
+      padding-bottom: var(--ck-spacing-standard);
+    }
+  }

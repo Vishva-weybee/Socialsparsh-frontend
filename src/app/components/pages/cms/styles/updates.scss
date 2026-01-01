@@ -1,0 +1,27 @@
+.post-option-dd-trigger {
+  position: relative;
+  .post-option-dropdown {
+    transition: 0.35s;
+    top: 45px;
+    right: 0;
+    width: 290px;
+    @media screen and #{$break-xs} {
+      width: 260px;
+    }
+  }
+}
+
+.add-post-btn {
+  background-color: #7d8dff;
+  color: white;
+  border-left: 1px solid white !important;
+
+  &:hover {
+    background-color: #6778fd;
+    color: white;
+  }
+
+  &:focus {
+    background-color: #6778fd;
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.socialsparsh.socialsparsh",
+      "sha256_cert_fingerprints": [
+        "47:84:F3:27:DC:4D:76:A5:D9:4E:17:5A:72:03:E7:0F:F6:E1:2E:B8:63:D1:E4:B3:63:53:F3:A3:E7:86:B5:CD"
+      ]
+    }
+  }
+]

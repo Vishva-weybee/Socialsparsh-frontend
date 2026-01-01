@@ -1,0 +1,83 @@
+.create-card-wrapper {
+  width: 55%;
+  @media screen and #{$break-md-close} {
+    width: 100%;
+    // min-height: calc(100dvh - 80px);
+    // max-height: calc(100dvh - 80px);
+    overflow: auto;
+  }
+}
+
+// ----------preview start----------------
+.card-preview-wrapper {
+  left: 57%;
+}
+
+.preview-card {
+  width: 30rem;
+  height: 52rem;
+  border-radius: 2.875rem;
+  border: 1px solid #d3d3d3;
+
+  @media screen and #{$break-xs} {
+    width: 90vw;
+    height: 80vh;
+  }
+
+  @media screen and #{$break-md-close} {
+    width: 100%;
+    height: 75vh;
+  }
+}
+
+.preview-card-inner {
+  border: 1px solid #d3d3d3;
+  margin: 3rem 1rem;
+  // overflow: auto;
+  height: 50rem;
+}
+
+.preview-card::-webkit-scrollbar {
+  display: none;
+}
+
+.preview-company-logo {
+  // width: 13rem;
+  // border: solid 2px transparent;
+  object-fit: contain;
+  margin: 10px;
+  max-height: 23rem;
+}
+
+.pSocialMedia {
+  transition: all 0.1s linear;
+}
+.pSocialMedia:hover {
+  transform: scale(1.1);
+}
+
+.link-btn {
+  display: block;
+  font-size: 16px;
+  text-align: center;
+  padding: 8px 20px;
+}
+
+.btn-link {
+  display: block;
+  font-size: 16px;
+  text-align: center;
+  padding: 8px 20px;
+}
+
+.btn-rounded {
+  border-radius: 25px;
+}
+
+.btn-squared {
+  border-radius: 0.475rem;
+}
+
+.br {
+  border-radius: 0.625rem !important;
+}

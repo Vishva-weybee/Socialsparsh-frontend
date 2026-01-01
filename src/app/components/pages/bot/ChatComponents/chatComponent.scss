@@ -1,0 +1,13 @@
+// Message in Chat
+.message-wrapper {
+  transition: 0.14s ease-in-out;
+
+  .bot-message,
+  .user-message {
+    div {
+      border-radius: 20px;
+      display: inline-block;
+      padding: 8px 15px;
+    }
+  }
+}

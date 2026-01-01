@@ -1,0 +1,13 @@
+@import "./app/assets/styles/common/constants";
+@import "./app/assets/styles/common/spacing";
+@import "./_metronic/assets/sass/style.scss";
+@import "./_metronic/assets/sass/style.react.scss";
+@import "./_metronic/assets/sass/core/components/variables";
+@import "./_metronic/assets/sass/plugins.scss";
+
+//custom common style
+@import "./app/assets/styles/common/comman.scss";
+@import "./ckeditor5/sample/styles.css";
+@import "./app/components/pages/card/styles/card.scss";
+@import "./app/components/pages/bot/EditBot/canvas.scss";
+@import "./app/components/pages/bot/ChatComponents/chatComponent.scss";

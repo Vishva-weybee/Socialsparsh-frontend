@@ -1,0 +1,76 @@
+$dot-red: #f76158;
+$dot-yellow: #fab834;
+$dot-green: #43b851;
+
+// Cards Css
+.all-templates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(300px, 1fr));
+  gap: 3rem;
+
+  .template-card {
+    .top-line {
+      height: 22px;
+      padding-left: 5px;
+      i {
+        font-size: 10px;
+      }
+      i.dot-red {
+        color: $dot-red;
+      }
+      i.dot-yellow {
+        color: $dot-yellow;
+      }
+      i.dot-green {
+        color: $dot-green;
+      }
+    }
+    .img-box {
+      width: 100%;
+      position: relative;
+      background-color: #ebedef;
+      aspect-ratio: 4/2;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    .name-container {
+      background-color: white;
+      padding: 0 10px;
+      .edit-temp-btn {
+        .use-template-btn {
+          padding: 0 0 0 10px !important;
+          margin: 0 !important;
+          i {
+            font-size: 1.3rem;
+          }
+          &:hover {
+            i {
+              color: #AE02D4;
+              font-size: 1.4rem;
+            }
+          }
+        }
+      }
+    }
+    .template-name {
+      @include head5;
+      font-size: 16px;
+      margin: 0;
+      @media screen and #{($break-md-close)} {
+        @include text5;
+      }
+    }
+  }
+
+  @media screen and #{($break-md-close)} {
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+  }
+  @media screen and #{($break-xs)} {
+    grid-template-columns: repeat(1, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+}

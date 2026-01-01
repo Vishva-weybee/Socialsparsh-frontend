@@ -1,0 +1,37 @@
+//
+// Content
+//
+
+// Desktop mode
+@include media-breakpoint-up(lg) {
+  .app-content {
+    // padding-top: $app-content-padding-y;
+    padding-bottom: $app-content-padding-y;
+    padding-left: $app-content-padding-x;
+    padding-right: $app-content-padding-x;
+  }
+}
+
+// Tablet & mobile modes
+@include media-breakpoint-down(lg) {
+  .app-content {
+    max-width: none;
+    padding-top: 0;
+    padding-bottom: $app-content-padding-y-mobile;
+    padding-left: $app-content-padding-x-mobile;
+    padding-right: $app-content-padding-x-mobile;
+  }
+}
+
+.tempalteimages {
+  max-height: 500px;
+  max-width: 100%;
+  aspect-ratio: 3/3;
+}
+
+.edit-template-layout {
+  background-color: white;
+  padding: 5rem 3rem 5rem 3rem;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
