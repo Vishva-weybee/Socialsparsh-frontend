@@ -1,9 +1,17 @@
 import { lazy, useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { MenuItem } from "./MenuItem";
-import { cmsRelativePath, socialRelativePath, whatsAppRelativePath } from "@helpers/relativePath";
+import {
+  cmsRelativePath,
+  socialRelativePath,
+  whatsAppRelativePath,
+} from "@helpers/relativePath";
 import { getCurrentAppName, useScreenWidth } from "@helpers/helperFunction";
-import { IMAGE_PROCESSING, WEBSITE_CMS, WHATSAPP } from "@helpers/GlobalConstants";
+import {
+  IMAGE_PROCESSING,
+  WEBSITE_CMS,
+  WHATSAPP,
+} from "@helpers/GlobalConstants";
 import {
   ADD_UPDATE,
   CMS_ANALYTICS,
@@ -82,7 +90,11 @@ const MenuInner = ({
                 title="Frames"
                 to={`${socialRelativePath(SOCIAL_VIEW_FRAMES)}?PageNumber=1`}
                 icon="/media/icons/duotune/art/art006.svg"
-                tab={location.pathname.includes(SOCIAL_CREATE_FRAMES) ? SOCIAL_CREATE_FRAMES : SOCIAL_VIEW_FRAMES}
+                tab={
+                  location.pathname.includes(SOCIAL_CREATE_FRAMES)
+                    ? SOCIAL_CREATE_FRAMES
+                    : SOCIAL_VIEW_FRAMES
+                }
               />
             </>
           )}
@@ -151,9 +163,9 @@ const MenuInner = ({
                 )}
               </>
             )}
-         {getCurrentAppName(location)?.name === WHATSAPP && (
+          {getCurrentAppName(location)?.name === WHATSAPP && (
             <>
-            <MenuItem
+              <MenuItem
                 title="Insights"
                 to={whatsAppRelativePath(INSIGHTS)}
                 icon="/media/icons/duotune/graphs/gra006.svg"
@@ -165,17 +177,21 @@ const MenuInner = ({
                 icon="/media/icons/duotune/layouts/lay001.svg"
                 tab={MESSAGE_TEMPLATE}
               />
-              <MenuItem
+              {/* <MenuItem
                 title="Contacts"
                 to={`${whatsAppRelativePath(WHATSAPP_CONTACTS)}`}
                 icon="/media/icons/duotune/communication/com005.svg"
                 tab={location.pathname.includes(WHATSAPP_CONTACT_MESSAGES) ? WHATSAPP_CONTACT_MESSAGES : WHATSAPP_CONTACTS}
-              />
+              /> */}
               <MenuItem
                 title="Campaigns"
                 to={`${whatsAppRelativePath(WHATSAPP_CAMPAIGN)}`}
                 icon="/media/icons/duotune/communication/com007.svg"
-                tab={!location.pathname.includes(WHATSAPP_CONTACT_MESSAGES) ? WHATSAPP_CAMPAIGN : ""}
+                tab={
+                  !location.pathname.includes(WHATSAPP_CONTACT_MESSAGES)
+                    ? WHATSAPP_CAMPAIGN
+                    : ""
+                }
               />
             </>
           )}

@@ -8,7 +8,7 @@ export const S3_URL = import.meta.env.VITE_REACT_APP_S3_URL_WEB; // https://doma
 export const AUTH_BASE_URL = BASE_URL + "Account"; // https://domain.in/Account
 export const ADMIN_API_URL = BASE_URL + "Administrator"; // https://domain.in/Administrator
 export const SOCIAL_API_URL = BASE_URL + "POST"; // https://domain.in/POST
-export const NFC_API_URL = BASE_URL + "NFC"; 
+export const NFC_API_URL = BASE_URL + "NFC";
 export const SOCIAL_API_URL_SOCIAL_CHANNELS = BASE_URL + "POSTSocial"; // https://domain.in/POSTSocial
 export const AI_URL = BASE_URL + "AI";
 export const CARD_API_URL = BASE_URL + "CARD";
@@ -148,7 +148,7 @@ export const CMS_SAVE_GENERAL_SETTINGS_API_ENDPOINT = `${CMS_API_URL}Template/Sa
 export const CMS_PRODUCTCATEGORY = `${CMS_API_URL_PRODUCT}ProductCategory`;
 // On boarding
 export const BUSNIESS_CAT = `${CMS_API_URL_PRODUCT}/UserCategory`;
-export const UPDATE_USER_CATEGORY_SEQUENCE = `${CMS_API_URL_PRODUCT}/UserCategory/UpdateSequence`
+export const UPDATE_USER_CATEGORY_SEQUENCE = `${CMS_API_URL_PRODUCT}/UserCategory/UpdateSequence`;
 export const GET_BUSINESS_CAT = `${CMS_API_URL_PRODUCT}ProductCategory/GetAllCategories`;
 export const GET_LOCATION = `${BASE_URL}api/GeneralSettings/Location`;
 export const ADD_LOCATION = `${BASE_URL}api/GeneralSettings/UserBussinessArea`;
@@ -330,9 +330,10 @@ export const UPDATE_PAYMENT_LINK_ACCESS_STATUS = `${BASE_URL}Payment/PaymentLink
 
 export const UPDATE_PACKAGE_STATUS = `${GET_SUBSCRIPTION_PLAN}/{id}/UpdateStatus`;
 
-export const WHATSAPP_BUSINESS_ACCOUNT =   `${BASE_URL}WhatsAppUser`
+export const WHATSAPP_BUSINESS_ACCOUNT = `${BASE_URL}WhatsAppUser`;
 export const WHATSAPP_MESSAGE_TEMPLATE = `${BASE_URL}WhatsAppTemplate`;
-export const WHATSAPP_GROUP = `${BASE_URL}WhatsappGroup`;
-export const WHATSAPP_CONTACT = `${BASE_URL}WhatsappContact`;
+export const WHATSAPP_GROUP = `${BASE_URL}ContactGroup`;
+export const WHATSAPP_CONTACT = `${BASE_URL}Contact`;
+// export const CONTACT_API = `${BASE_URL}/Contact`;
 export const WHATSAPP_MESSAGE_CAMPAIGN = `${BASE_URL}WhatsAppCampaign`;
 export const WHATSAPP_INSIGHTS = `${BASE_URL}WhatsAppInsights`;

@@ -260,18 +260,18 @@ export const appsInfo: appsInfoModel[] = [
         path: `${whatsAppRelativePath(MESSAGE_TEMPLATE)}`,
         activeTab: MESSAGE_TEMPLATE,
       },
-      {
-        name: "Contacts",
-        icon: (
-          <KTSVG
-            path="/media/icons/duotune/communication/com005.svg"
-            className={`svg-icon-1 svg-icon-muted`}
-          />
-        ),
-        iconPath: "/media/icons/duotune/communication/com005.svg",
-        path: `${whatsAppRelativePath(WHATSAPP_CONTACTS)}`,
-        activeTab: "contact",
-      },
+      // {
+      //   name: "Contacts",
+      //   icon: (
+      //     <KTSVG
+      //       path="/media/icons/duotune/communication/com005.svg"
+      //       className={`svg-icon-1 svg-icon-muted`}
+      //     />
+      //   ),
+      //   iconPath: "/media/icons/duotune/communication/com005.svg",
+      //   path: `${whatsAppRelativePath(WHATSAPP_CONTACTS)}`,
+      //   activeTab: "contact",
+      // },
       {
         name: "Campaigns",
         icon: (
@@ -290,7 +290,9 @@ export const appsInfo: appsInfoModel[] = [
     id: 7,
     name: "Contact",
     logo: "/media/appIcons/Automation.svg",
-    route: `${contactRelativePath("dashboard")}`,
+    // route: `${contactRelativePath("dashboard")}`,
+    // route: contactRelativePath(""),
+    route: "/contact",
     app: "contact",
     tabs: [
       {

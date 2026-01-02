@@ -89,7 +89,7 @@ import Notifications from "../components/pages/profile/Notifications";
 import CardVisitor from "../components/pages/card/Leads/CardVisitor";
 import PaymentSuccess from "@components/pages/PaymentSuccess";
 import CreateFrame from "../components/pages/admin/frame/CreateFrame";
-import GroupList from "../components/pages/whatsapp/contact/GroupList";
+// import GroupList from "../components/pages/whatsapp/contact/GroupList";
 import MessageCampaignList from "../components/pages/whatsapp/messages/messageCampaignList";
 import MessageDetailsList from "../components/pages/whatsapp/messages/messageDetailsList";
 import CreateMessageCampaign from "../components/pages/whatsapp/messages/CreateMessageCampaign";
@@ -272,6 +272,9 @@ const TemplateCreatePage = lazy(
 );
 const ContactList = lazy(
   () => import("@components/pages/whatsapp/contact/ContactList")
+);
+const GroupList = lazy(
+  () => import("../components/pages/whatsapp/contact/GroupList")
 );
 
 /**
@@ -1003,14 +1006,14 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
                   </Suspense>
                 ),
               },
-              {
-                path: WHATSAPP_CONTACTS,
-                element: (
-                  <Suspense fallback={<Loader fullScreen />}>
-                    <ContactList />
-                  </Suspense>
-                ),
-              },
+              // {
+              //   path: WHATSAPP_CONTACTS,
+              //   element: (
+              //     <Suspense fallback={<Loader fullScreen />}>
+              //       <ContactList />
+              //     </Suspense>
+              //   ),
+              // },
               {
                 path: WHATSAPP_GROUP,
                 element: (
@@ -1119,22 +1122,21 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
           // 1. Ensure GroupList is imported
           // import GroupList from "../components/pages/whatsapp/contact/GroupList";
 
+          // Standalone Contact Route
           {
-            path: "/contacts",
+            path: "/contact",
             element: (
               <ValidUser currentUser={currentUser}>
-                <ProtectedRoute role="User" module={8}>
-                  {" "}
-                  {/* Your new Contact ID */}
-                  <Suspense fallback={<Loader fullScreen />}>
-                    <MasterLayout /> {/* This removes the WhatsApp sub-tabs */}
-                  </Suspense>
+                <ProtectedRoute role="User" module={7}>
+                  {/* We use MasterLayout here. If MasterLayout is lazy, 
+            it should already be covered by a top-level Suspense */}
+                  <MasterLayout />
                 </ProtectedRoute>
               </ValidUser>
             ),
             children: [
               {
-                index: true, // This makes /contacts load the list
+                index: true,
                 element: (
                   <Suspense fallback={<Loader fullScreen />}>
                     <ContactList />
@@ -1142,7 +1144,7 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
                 ),
               },
               {
-                path: "groups", // This makes /contacts/groups standalone too
+                path: "groups",
                 element: (
                   <Suspense fallback={<Loader fullScreen />}>
                     <GroupList />
@@ -1173,7 +1175,9 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
         path: "*",
       },
     ],
-    { basename: BASE_URL }
+    {
+      basename: BASE_URL,
+    }
   );
 
   browserRouter.subscribe((state) => {
