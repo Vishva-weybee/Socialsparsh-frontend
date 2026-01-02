@@ -15,6 +15,7 @@ export interface DashboardStats {
   campaigns: number;
   aiCalls: number;
   contacts: number; // <--- Add this
+  enquiries: number;
   // Backend returns PascalCase, map them
   TotalUsers?: number;
   ActiveUsers?: number;
@@ -26,6 +27,8 @@ export interface DashboardStats {
   Bots?: number;
   Cards?: number;
   Campaigns?: number;
+  Contacts?: number;
+  Enquiries?: number;
   AICalls?: number;
 }
 
@@ -74,5 +77,7 @@ export const fetchDashboardStats = async (
     cards: data.Cards ?? data.cards ?? 0,
     campaigns: data.Campaigns ?? data.campaigns ?? 0,
     aiCalls: data.AICalls ?? data.aiCalls ?? 0,
+    contacts: data.Contacts ?? data.contacts ?? 0,
+    enquiries: data.Enquiries ?? data.enquiries ?? 0,
   };
 };

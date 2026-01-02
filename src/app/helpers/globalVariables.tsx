@@ -321,6 +321,16 @@ export const appsInfo: appsInfoModel[] = [
       },
     ],
   },
+  {
+    id: 8,
+    name: "CRM",
+    logo: "/media/appIcons/Enquiry.svg",
+    route: "/crm/dashboard",
+    app: "crm",
+    tabs: [
+      { name: "Dashboard", path: "/crm/dashboard", activeTab: "dashboard" },
+    ],
+  },
 ];
 
 export interface postOptionsModel {

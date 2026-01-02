@@ -302,6 +302,13 @@ const AdminDashboard = () => {
           colorScheme={cardColors[11]} // Using the new index from Step 1
           index={11}
         />
+        <StatCard
+          title="CRM"
+          value={stats?.enquiries || 0}
+          onClick={() => handleCardClick("manage/crm")}
+          colorScheme={cardColors[11]} // Using the new index from Step 1
+          index={11}
+        />
       </div>
 
       {/* Third Row - AI */}

@@ -711,6 +711,7 @@ const AddEditUserPlan: React.FC<AddBillModel> = ({
           Campaign: getAssigned(values.apps, "Campaign"),
           WhatsApp: getAssigned(values.apps, "WhatsApp"),
           Contact: getAssigned(values.apps, "Contact"),
+          CRM: getAssigned(values.apps, "CRM"),
           userSubPlans:
             values.userSubPlans.length > 0
               ? values.userSubPlans.map((item) => {
@@ -723,6 +724,7 @@ const AddEditUserPlan: React.FC<AddBillModel> = ({
                     Campaign: getAssigned(item.apps, "Campaign"),
                     WhatsApp: getAssigned(item.apps, "WhatsApp"),
                     Contact: getAssigned(values.apps, "Contact"),
+                    CRM: getAssigned(values.apps, "CRM"),
                     // price: item.discountedPrice,
                   };
                 })

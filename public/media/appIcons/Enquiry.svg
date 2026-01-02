@@ -1,0 +1,15 @@
+<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="enquiryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B95" />
+      <stop offset="100%" style="stop-color:#6E72FF" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Speech Bubble Outline -->
+  <path d="M21 11.5C21 15.5869 17.6421 18.5 13.5 18.5C12.1934 18.5 10.963 18.1711 9.89431 17.5921L4 19L5.3304 14.1557C4.49259 13.0645 4 11.7135 4 10.25C4 6.24619 7.80558 3 12.5 3C17.1944 3 21 6.24619 21 10.25" stroke="url(#enquiryGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Question Mark Symbol -->
+  <path d="M12 7.5C12.5 7.5 13.5 7.7 13.8 8.2C14.2 8.8 14 9.5 13.5 10C12.8 10.7 12 11.2 12 12.2V12.5" stroke="url(#enquiryGradient)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="12" cy="15" r="0.75" fill="url(#enquiryGradient)"/>
+</svg>

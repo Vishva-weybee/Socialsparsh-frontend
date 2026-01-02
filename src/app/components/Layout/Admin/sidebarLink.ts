@@ -131,6 +131,7 @@ const sidebar_data: SidebarSection[] = [
         name: "Campaigns",
       },
       { name: "Contacts", key: "contact-logs" },
+      { name: "CRM", key: "crm-logs" },
     ],
   },
   // Group 4 - Chats & Reminders
