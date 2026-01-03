@@ -96,6 +96,7 @@ import CreateMessageCampaign from "../components/pages/whatsapp/messages/CreateM
 import ViewMessageCampaign from "../components/pages/whatsapp/messages/ViewMessageCampaign";
 import ContactMessagesList from "../components/pages/whatsapp/contact/ContactMessagesList";
 import MessagesList from "../components/pages/whatsapp/messages/MessagesList";
+import CRMLayout from "../components/Layout/CRM/CRMLayout";
 
 const ErrorsPage = lazy(() => import("@components/errors/ErrorsPage"));
 
@@ -277,6 +278,10 @@ const GroupList = lazy(
   () => import("../components/pages/whatsapp/contact/GroupList")
 );
 
+const CRMPage = lazy(() => import("../components/Layout/CRM/CRMPage"));
+const CRMInquiryPage = lazy(
+  () => import("../components/pages/crm/inquiry/InquiryList")
+);
 /**
  * Base URL of the website.
  *
@@ -1151,6 +1156,69 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
                   </Suspense>
                 ),
               },
+            ],
+          },
+
+          // CRM routes
+          // {
+          //   path: "/crm",
+          //   element: (
+          //     <ValidUser currentUser={currentUser}>
+          //       <ProtectedRoute role="User" module={8}>
+          //         <Suspense fallback={<Loader fullScreen />}>
+          //           {/* Wrapping MasterLayout in CRMLayout makes the header trigger */}
+          //           <CRMLayout>
+          //             <MasterLayout />
+          //           </CRMLayout>
+          //         </Suspense>
+          //       </ProtectedRoute>
+          //     </ValidUser>
+          //   ),
+          //   children: [
+          //     {
+          //       path: "dashboard",
+          //       element: (
+          //         <Suspense fallback={<Loader fullScreen />}>
+          //           <CRMPage />
+          //         </Suspense>
+          //       ),
+          //     },
+          //     {
+          //       path: "leads", // Add this so the "Leads" tab has a place to go
+          //       element: (
+          //         <div className="card p-10 m-5">
+          //           <h1>Leads Page here</h1>
+          //         </div>
+          //       ),
+          //     },
+          //   ],
+          // },
+
+          // 1. Lazy load the components
+          // const CRMInquiry = lazy(() => import("../modules/crm/inquiry/InquiryList"));
+          // const CRMInsights = lazy(() => import("../modules/crm/insights/Insights")); // Create later
+          // const CRMFollowUp = lazy(() => import("../modules/crm/followup/FollowUpList")); // Create later
+
+          // 2. Add to your createBrowserRouter children array
+          {
+            path: "/crm",
+            element: (
+              <ValidUser currentUser={currentUser}>
+                <ProtectedRoute role="User" module={8}>
+                  <Suspense fallback={<Loader fullScreen />}>
+                    <CRMLayout>
+                      <MasterLayout />
+                    </CRMLayout>
+                  </Suspense>
+                </ProtectedRoute>
+              </ValidUser>
+            ),
+            children: [
+              { path: "insights", element: <div>Insights Page</div> },
+              { path: "inquiry", element: <CRMInquiryPage /> }, // This is the page we just built
+              { path: "follow-up", element: <div>Follow-up Page</div> },
+              { path: "invoice", element: <div>Invoice Page</div> },
+              // { path: "", element: <Navigate to="inquiry" /> }, // Default tab
             ],
           },
 

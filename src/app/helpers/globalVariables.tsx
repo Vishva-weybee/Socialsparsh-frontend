@@ -321,14 +321,41 @@ export const appsInfo: appsInfoModel[] = [
       },
     ],
   },
+  // {
+  //   id: 8,
+  //   name: "CRM",
+  //   logo: "/media/appIcons/Enquiry.svg",
+  //   route: "/crm/dashboard",
+  //   app: "crm",
+  //   tabs: [
+  //     { name: "Dashboard", path: "/crm/dashboard", activeTab: "dashboard" },
+  //   ],
+  // },
   {
     id: 8,
     name: "CRM",
     logo: "/media/appIcons/Enquiry.svg",
-    route: "/crm/dashboard",
+    route: "/crm/",
     app: "crm",
+    // tabs: [
+    //   {
+    //     name: "Dashboard",
+    //     iconPath: "/media/icons/duotune/general/gen001.svg",
+    //     path: "/crm/dashboard",
+    //     activeTab: "dashboard",
+    //   },
+    //   {
+    //     name: "Leads",
+    //     iconPath: "/media/icons/duotune/communication/com005.svg",
+    //     path: "/crm/leads",
+    //     activeTab: "leads",
+    //   },
+    // ],
     tabs: [
-      { name: "Dashboard", path: "/crm/dashboard", activeTab: "dashboard" },
+      { name: "Insights", path: "/crm/insights", activeTab: "insights" },
+      { name: "Inquiry", path: "/crm/inquiry", activeTab: "inquiry" },
+      { name: "Follow-up", path: "/crm/follow-up", activeTab: "follow-up" },
+      { name: "Invoice", path: "/crm/invoice", activeTab: "invoice" },
     ],
   },
 ];

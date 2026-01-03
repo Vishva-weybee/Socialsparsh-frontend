@@ -195,6 +195,36 @@ const MenuInner = ({
               />
             </>
           )}
+
+          {/* Add this block for CRM */}
+          {getCurrentAppName(location)?.name === "CRM" && (
+            <>
+              <MenuItem
+                title="Insights"
+                to="/crm/insights"
+                icon="/media/icons/duotune/graphs/gra006.svg"
+                tab="dashboard"
+              />
+              <MenuItem
+                title="Inquiry"
+                to="/crm/inquiry"
+                icon="/media/icons/duotune/communication/com006.svg"
+                tab="inquiry"
+              />
+              <MenuItem
+                title="Follow Up"
+                to="/crm/followup"
+                icon="/media/icons/duotune/general/gen014.svg"
+                tab="followup"
+              />
+              <MenuItem
+                title="Invoice"
+                to="/crm/invoice"
+                icon="/media/icons/duotune/finance/fin002.svg"
+                tab="invoice"
+              />
+            </>
+          )}
         </>
       )}
 

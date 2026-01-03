@@ -1,0 +1,51 @@
+import axios from "axios";
+
+// const API_URL = import.meta.env.VITE_REACT_APP_BASE_URL;
+const API_URL = (import.meta.env.VITE_REACT_APP_BASE_URL || "").replace(
+  /\/$/,
+  ""
+);
+
+export const GET_INQUIRY_LIST = `${API_URL}/CRM/Inquiry/List`;
+export const CREATE_INQUIRY = `${API_URL}/CRM/Inquiry/Create`;
+export const GET_USER_CATEGORIES = `${API_URL}/WEB/UserCategory`;
+
+export interface Product {
+  id: number;
+  productName: string;
+  description?: string;
+}
+
+export interface Category {
+  id: number;
+  categoryName: string;
+  products: Product[];
+}
+
+export interface UserCategoriesResponse {
+  success: boolean;
+  message: string;
+  data: Category[];
+}
+
+export const fetchInquiryList = async (params: any) => {
+  const res = await axios.get(GET_INQUIRY_LIST, { params });
+  return res.data;
+};
+
+export const fetchUserCategories = async (
+  userId?: string
+): Promise<UserCategoriesResponse> => {
+  const url = userId
+    ? `${GET_USER_CATEGORIES}?userId=${userId}`
+    : GET_USER_CATEGORIES;
+  const res = await axios.get(url);
+  return res.data;
+};
+
+export const UPDATE_INQUIRY = `${API_URL}/CRM/Inquiry/Update`;
+
+export const getInquiryById = async (id: number) => {
+  const res = await axios.get(`${API_URL}/CRM/Inquiry/${id}`);
+  return res.data;
+};
