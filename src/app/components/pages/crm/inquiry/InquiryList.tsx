@@ -204,13 +204,29 @@ const InquiryList = () => {
         </div>
       </div>
 
-      <AddInquiryModal
+      {/* <AddInquiryModal
         show={showModal}
         handleClose={() => setShowModal(false)}
         onSuccess={() => refetch()}
         mode={modalMode}
         id={selectedId}
-      />
+      /> */}
+
+      {showModal && (
+        <AddInquiryModal
+          // The 'key' forces the component to reset whenever you switch
+          // between different inquiries or back to 'add' mode
+          key={selectedId || "add-mode"}
+          show={showModal}
+          handleClose={() => {
+            setShowModal(false);
+            setSelectedId(null); // Clear the ID when closing
+          }}
+          onSuccess={() => refetch()}
+          mode={modalMode}
+          id={selectedId}
+        />
+      )}
     </>
   );
 };

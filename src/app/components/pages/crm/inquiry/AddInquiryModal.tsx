@@ -18,6 +18,7 @@ import {
 } from "../core/_requests";
 import { useAuth } from "../../../../components/auth";
 import { useQuery } from "@tanstack/react-query";
+import Select from "react-select";
 
 // Validation Schema
 const inquirySchema = Yup.object().shape({
@@ -26,81 +27,79 @@ const inquirySchema = Yup.object().shape({
   phoneNumber: Yup.string().required("Phone Number is Required"),
   email: Yup.string().email("Invalid email").required("Email is Required"),
   companyName: Yup.string(),
-  productService: Yup.string(),
+  productService: Yup.mixed(), // Changed to mixed to handle array from react-select
   description: Yup.string(),
 });
 
-// Props Definition
 interface Props {
   show: boolean;
   handleClose: () => void;
   onSuccess: () => void;
-  id?: number | null; // Passed when Editing or Viewing
-  mode: "add" | "edit" | "view"; // Determines UI state
+  id?: number | null;
+  mode: "add" | "edit" | "view";
 }
 
 const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
   const { currentUser } = useAuth();
 
-  // Local state for Formik initial values
-  const [initialValues, setInitialValues] = useState({
+  const defaultValues = {
     id: 0,
     firstName: "",
     lastName: "",
     phoneNumber: "",
     email: "",
     companyName: "",
-    productService: "",
+    productService: [] as any[], // Start as array for multi-select
     description: "",
-    status: 1, // Default: Unsolved
-  });
+    status: 1,
+  };
 
-  // 1. Fetch Product Categories for the dropdown
+  const [initialValues, setInitialValues] = useState(defaultValues);
+
+  // 1. Fetch Product Categories
   const { data: categoryData, isLoading: categoriesLoading } = useQuery({
     queryKey: ["user-categories", currentUser?.id],
     queryFn: () => fetchUserCategories(String(currentUser?.id || "")),
-    enabled: show, // Only fetch when modal opens
+    enabled: show,
   });
 
-  // 2. Fetch Single Inquiry data for Edit/View mode
-  // const { isFetching: isDataFetching } = useQuery({
-  //   queryKey: ["inquiry-detail", id],
-  //   queryFn: async () => {
-  //     const res = getInquiryById(Number(id));
-  //     if (res.success) {
-  //       setInitialValues(res.data);
-  //     }
-  //     return res;
-  //   },
-  //   enabled: show && !!id && (mode === "edit" || mode === "view"),
-  // });
-  // 2. Fetch Single Inquiry data for Edit/View mode
+  // 2. Fetch Single Inquiry data
   const { data: inquiryDetail, isFetching: isDataFetching } = useQuery({
     queryKey: ["inquiry-detail", id],
     queryFn: () => getInquiryById(Number(id)),
     enabled: show && !!id && (mode === "edit" || mode === "view"),
   });
 
-  // Sync the data to Formik's initial values using useEffect
+  // 3. Sync and Transform Data
   useEffect(() => {
-    if (inquiryDetail?.success) {
-      setInitialValues(inquiryDetail.data);
+    if (mode === "add") {
+      setInitialValues(defaultValues);
+    } else if (inquiryDetail?.success) {
+      const data = inquiryDetail.data;
+      setInitialValues({
+        ...data,
+        // Convert string "A, B" from DB to [{label: 'A', value: 'A'}] for UI
+        productService: data.productService
+          ? data.productService
+              .split(", ")
+              .map((val: string) => ({ label: val, value: val }))
+          : [],
+      });
     }
-  }, [inquiryDetail]);
+  }, [inquiryDetail, mode]);
 
-  // 3. Flatten products for the dropdown
+  // 4. Prepare dropdown options
   const productOptions = useMemo(() => {
     if (!categoryData?.data) return [];
     return categoryData.data.flatMap(
       (category: Category) =>
         category.products?.map((product: Product) => ({
-          id: product.id,
-          name: product.productName,
+          label: product.productName,
+          value: product.productName,
         })) || []
     );
   }, [categoryData]);
 
-  // Logic Helpers
   const isReadOnly = mode === "view";
   const modalTitle =
     mode === "add"
@@ -127,12 +126,19 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
           onSubmit={async (values, { setSubmitting }) => {
             if (isReadOnly) return;
 
+            // TRANSFORM: Convert array of objects back to a comma-separated string for Backend
+            const payload = {
+              ...values,
+              productService: Array.isArray(values.productService)
+                ? values.productService.map((x: any) => x.value).join(", ")
+                : values.productService,
+            };
+
             try {
-              // Switch between POST (Create) and PUT (Update)
               const res =
                 mode === "edit"
-                  ? await axios.put(UPDATE_INQUIRY, values)
-                  : await axios.post(CREATE_INQUIRY, values);
+                  ? await axios.put(UPDATE_INQUIRY, payload)
+                  : await axios.post(CREATE_INQUIRY, payload);
 
               if (res.data.success) {
                 showToastMessageSuccess(res.data.message);
@@ -140,23 +146,18 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                 handleClose();
               }
             } catch (error: any) {
-              if (error.response?.status === 422) {
-                showToastMessageFailure(error.response.data.message);
-              } else {
-                showToastMessageFailure(
-                  error.response?.data?.message || "Something went wrong"
-                );
-              }
+              const errorMessage =
+                error.response?.data?.message || "Something went wrong";
+              showToastMessageFailure(errorMessage);
             } finally {
               setSubmitting(false);
             }
           }}
         >
-          {({ isSubmitting }) => (
+          {({ isSubmitting, setFieldValue, values, touched, errors }) => (
             <Form>
               <Modal.Body>
                 <div className="row">
-                  {/* First Name */}
                   <div className="col-md-6 mb-5">
                     <label className="form-label fw-bold required">
                       First Name
@@ -165,14 +166,12 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                       name="firstName"
                       disabled={isReadOnly}
                       className="form-control form-control-solid"
-                      placeholder="Enter first name"
                     />
                     <div className="text-danger mt-2">
                       <ErrorMessage name="firstName" />
                     </div>
                   </div>
 
-                  {/* Last Name */}
                   <div className="col-md-6 mb-5">
                     <label className="form-label fw-bold required">
                       Last Name
@@ -181,14 +180,12 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                       name="lastName"
                       disabled={isReadOnly}
                       className="form-control form-control-solid"
-                      placeholder="Enter last name"
                     />
                     <div className="text-danger mt-2">
                       <ErrorMessage name="lastName" />
                     </div>
                   </div>
 
-                  {/* Phone Number */}
                   <div className="col-md-6 mb-5">
                     <label className="form-label fw-bold required">
                       Phone Number
@@ -197,68 +194,54 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                       name="phoneNumber"
                       disabled={isReadOnly}
                       className="form-control form-control-solid"
-                      placeholder="Enter phone number"
                     />
                     <div className="text-danger mt-2">
                       <ErrorMessage name="phoneNumber" />
                     </div>
                   </div>
 
-                  {/* Email */}
                   <div className="col-md-6 mb-5">
                     <label className="form-label fw-bold required">Email</label>
                     <Field
                       name="email"
                       disabled={isReadOnly}
                       className="form-control form-control-solid"
-                      placeholder="john@example.com"
                     />
                     <div className="text-danger mt-2">
                       <ErrorMessage name="email" />
                     </div>
                   </div>
 
-                  {/* Company Name */}
                   <div className="col-md-6 mb-5">
                     <label className="form-label fw-bold">Company Name</label>
                     <Field
                       name="companyName"
                       disabled={isReadOnly}
                       className="form-control form-control-solid"
-                      placeholder="Acme Inc."
                     />
                   </div>
 
-                  {/* Product/Service Dropdown */}
+                  {/* Multi-Select Product/Service */}
                   <div className="col-md-6 mb-5">
                     <label className="form-label fw-bold">
                       Product/Service
                     </label>
-                    <Field
-                      as="select"
+                    <Select
+                      isMulti
                       name="productService"
-                      disabled={isReadOnly || categoriesLoading}
-                      className="form-select form-select-solid"
-                    >
-                      <option value="">
-                        {categoriesLoading
-                          ? "Loading products..."
-                          : "Select Product/Service"}
-                      </option>
-                      {productOptions.map((product: any) => (
-                        <option key={product.id} value={product.name}>
-                          {product.name}
-                        </option>
-                      ))}
-                    </Field>
+                      options={productOptions}
+                      isDisabled={isReadOnly || categoriesLoading}
+                      className="react-select-styled"
+                      classNamePrefix="react-select"
+                      value={values.productService}
+                      onChange={(val) => setFieldValue("productService", val)}
+                      placeholder="Select products..."
+                    />
                   </div>
 
-                  {/* Status Dropdown (Visible only in Edit/View) */}
-                  {(mode === "edit" || mode === "view") && (
+                  {mode !== "add" && (
                     <div className="col-md-12 mb-5">
-                      <label className="form-label fw-bold">
-                        Inquiry Status
-                      </label>
+                      <label className="form-label fw-bold">Status</label>
                       <Field
                         as="select"
                         name="status"
@@ -272,7 +255,6 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                     </div>
                   )}
 
-                  {/* Description */}
                   <div className="col-md-12 mb-5">
                     <label className="form-label fw-bold">Description</label>
                     <Field
@@ -280,8 +262,7 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                       name="description"
                       disabled={isReadOnly}
                       className="form-control form-control-solid"
-                      rows={4}
-                      placeholder="Enter specific requirements or notes..."
+                      rows={3}
                     />
                   </div>
                 </div>
@@ -295,18 +276,13 @@ const AddInquiryModal = ({ show, handleClose, onSuccess, id, mode }: Props) => {
                 >
                   {isReadOnly ? "Close" : "Cancel"}
                 </button>
-
                 {!isReadOnly && (
                   <button
                     type="submit"
                     className="btn btn-primary"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting
-                      ? PLEASE_WAIT
-                      : mode === "add"
-                      ? "Save Inquiry"
-                      : "Update Changes"}
+                    {isSubmitting ? PLEASE_WAIT : "Save Changes"}
                   </button>
                 )}
               </Modal.Footer>
