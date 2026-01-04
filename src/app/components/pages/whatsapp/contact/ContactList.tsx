@@ -558,6 +558,7 @@ const ContactList = ({
                 setEditSelectedContact(null);
                 getUserWhatsAppContact({ ...searchObj });
               }}
+              showFooter={false}
               selectedContactId={editSelectedContact}
             />
           </div>

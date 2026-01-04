@@ -71,6 +71,7 @@ interface Props {
   getUserContactById: (id: string) => void;
   selectedContactDetail?: any;
   selectedContactDetailLoading?: boolean;
+  showFooter?: boolean;
 }
 
 const AddContact = ({
@@ -86,6 +87,7 @@ const AddContact = ({
   getUserContactById,
   selectedContactDetail,
   selectedContactDetailLoading,
+  showFooter = true,
 }: Props) => {
   const [currentContactId, setCurrentContactId] = React.useState<string | null>(
     null
@@ -459,6 +461,48 @@ const AddContact = ({
                       }))}
                     />
                   </div>
+                  {/* ... after the Group field ... */}
+
+                  {/* <div className="d-flex justify-content-end mt-10">
+                    <button
+                      type="submit"
+                      className="btn btn-primary"
+                      disabled={loadingCreateContact || isSubmitting}
+                    >
+                      {!loadingCreateContact ? (
+                        <span className="indicator-label">Save Contact</span>
+                      ) : (
+                        <span
+                          className="indicator-progress"
+                          style={{ display: "block" }}
+                        >
+                          {PLEASE_WAIT}
+                          <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
+                        </span>
+                      )}
+                    </button>
+                  </div> */}
+                  {showFooter && (
+                    <div className="d-flex justify-content-end mt-10">
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        disabled={loadingCreateContact || isSubmitting}
+                      >
+                        {!loadingCreateContact ? (
+                          <span className="indicator-label">Save Contact</span>
+                        ) : (
+                          <span
+                            className="indicator-progress"
+                            style={{ display: "block" }}
+                          >
+                            {PLEASE_WAIT}
+                            <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                  )}
                 </div>
               </Form>
             </>

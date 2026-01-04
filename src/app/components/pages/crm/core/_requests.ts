@@ -49,3 +49,9 @@ export const getInquiryById = async (id: number) => {
   const res = await axios.get(`${API_URL}/CRM/Inquiry/${id}`);
   return res.data;
 };
+
+// This fetches the list for your searchable dropdown
+export const fetchAllContacts = async () => {
+  const res = await axios.get(`${API_URL}/Contact/ContactList`);
+  return res.data;
+};
