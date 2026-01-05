@@ -55,3 +55,13 @@ export const fetchAllContacts = async () => {
   const res = await axios.get(`${API_URL}/Contact/ContactList`);
   return res.data;
 };
+
+// src/app/modules/crm/core/_requests.ts
+
+export const extractAIData = async (description: string) => {
+  // We send an object { description: "..." } to match our new C# model
+  const res = await axios.post(`${API_URL}/CRM/Inquiry/AI-Extract`, {
+    description,
+  });
+  return res.data;
+};

@@ -72,6 +72,7 @@ interface Props {
   selectedContactDetail?: any;
   selectedContactDetailLoading?: boolean;
   showFooter?: boolean;
+  initialPhoneNumber?: string; // <--- ADD THIS LINE
 }
 
 const AddContact = ({
@@ -88,6 +89,7 @@ const AddContact = ({
   selectedContactDetail,
   selectedContactDetailLoading,
   showFooter = true,
+  initialPhoneNumber = "",
 }: Props) => {
   const [currentContactId, setCurrentContactId] = React.useState<string | null>(
     null
@@ -101,14 +103,45 @@ const AddContact = ({
       : defaultValue;
   };
 
+  // const initialValues = {
+  //   id: getContactValue("id", 0),
+  //   firstName: getContactValue("firstName"),
+  //   lastName: getContactValue("lastName"),
+  //   email: getContactValue("email"),
+  //   companyName: getContactValue("companyName"),
+  //   countryCode: getContactValue("countryCode"),
+  //   phoneNumber: getContactValue("phoneNumber"),
+  //   customField1: getContactValue("customField1"),
+  //   customField2: getContactValue("customField2"),
+  //   customField3: getContactValue("customField3"),
+  //   customField4: getContactValue("customField4"),
+  //   customField5: getContactValue("customField5"),
+  //   groupIds:
+  //     selectedContactId &&
+  //     !selectedContactDetailLoading &&
+  //     selectedContactDetail?.data
+  //       ? selectedContactDetail.data.groups?.map((g: any) => g.id) || []
+  //       : [],
+  // };
+
   const initialValues = {
     id: getContactValue("id", 0),
     firstName: getContactValue("firstName"),
     lastName: getContactValue("lastName"),
     email: getContactValue("email"),
     companyName: getContactValue("companyName"),
-    countryCode: getContactValue("countryCode"),
-    phoneNumber: getContactValue("phoneNumber"),
+    // UPDATED LOGIC FOR PHONE NUMBER
+    phoneNumber: selectedContactId
+      ? getContactValue("phoneNumber")
+      : initialPhoneNumber || "",
+
+    // UPDATED LOGIC FOR COUNTRY CODE
+    countryCode: selectedContactId
+      ? getContactValue("countryCode")
+      : initialPhoneNumber
+      ? "91"
+      : "", // Default to 91 if AI found a number
+
     customField1: getContactValue("customField1"),
     customField2: getContactValue("customField2"),
     customField3: getContactValue("customField3"),
