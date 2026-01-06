@@ -213,7 +213,7 @@ const MenuInner = ({
               />
               <MenuItem
                 title="Follow Up"
-                to="/crm/followup"
+                to="/crm/follow-up"
                 icon="/media/icons/duotune/general/gen014.svg"
                 tab="followup"
               />

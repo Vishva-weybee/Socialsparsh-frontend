@@ -97,6 +97,7 @@ import ViewMessageCampaign from "../components/pages/whatsapp/messages/ViewMessa
 import ContactMessagesList from "../components/pages/whatsapp/contact/ContactMessagesList";
 import MessagesList from "../components/pages/whatsapp/messages/MessagesList";
 import CRMLayout from "../components/Layout/CRM/CRMLayout";
+import FollowupList from "../components/pages/crm/followup/FollowupList";
 
 const ErrorsPage = lazy(() => import("@components/errors/ErrorsPage"));
 
@@ -281,6 +282,10 @@ const GroupList = lazy(
 const CRMPage = lazy(() => import("../components/Layout/CRM/CRMPage"));
 const CRMInquiryPage = lazy(
   () => import("../components/pages/crm/inquiry/InquiryList")
+);
+
+const CRMFollowupPage = lazy(
+  () => import("../components/pages/crm/followup/FollowupList")
 );
 /**
  * Base URL of the website.
@@ -1087,61 +1092,21 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
             ],
           },
 
-          // contact routes
-          // {
-          //   path: "/contact",
-          //   element: (
-          //     <ValidUser currentUser={currentUser}>
-          //       <ProtectedRoute role="User" module={7}>
-          //         <Suspense fallback={<Loader fullScreen />}>
-          //           {/* Reusing MasterLayout for now, you can create AutomationLayout later */}
-          //           <MasterLayout />
-          //         </Suspense>
-          //       </ProtectedRoute>
-          //     </ValidUser>
-          //   ),
-          //   children: [
-          //     {
-          //       path: "dashboard",
-          //       element: (
-          //         <div className="card p-10 m-5 shadow-sm">
-          //           <h1 className="fw-bold">Contact Dashboard</h1>
-          //           <p className="text-gray-500">
-          //             This module is currently under development.
-          //           </p>
-          //         </div>
-          //       ),
-          //     },
-          //     {
-          //       path: "*",
-          //       element: (
-          //         <Suspense fallback={<Loader fullScreen />}>
-          //           <ErrorsPage />
-          //         </Suspense>
-          //       ),
-          //     },
-          //   ],
-          // },
-
-          // Standalone Contact Route
-          // 1. Ensure GroupList is imported
-          // import GroupList from "../components/pages/whatsapp/contact/GroupList";
-
-          // Standalone Contact Route
+          // Standalone Contact module (Module 7)
           {
             path: "/contact",
             element: (
               <ValidUser currentUser={currentUser}>
                 <ProtectedRoute role="User" module={7}>
-                  {/* We use MasterLayout here. If MasterLayout is lazy, 
-            it should already be covered by a top-level Suspense */}
-                  <MasterLayout />
+                  <Suspense fallback={<Loader fullScreen />}>
+                    <MasterLayout />
+                  </Suspense>
                 </ProtectedRoute>
               </ValidUser>
             ),
             children: [
               {
-                index: true,
+                index: true, // This makes /contact load the list automatically
                 element: (
                   <Suspense fallback={<Loader fullScreen />}>
                     <ContactList />
@@ -1149,55 +1114,15 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
                 ),
               },
               {
-                path: "groups",
+                path: "*",
                 element: (
                   <Suspense fallback={<Loader fullScreen />}>
-                    <GroupList />
+                    <ErrorsPage />
                   </Suspense>
                 ),
               },
             ],
           },
-
-          // CRM routes
-          // {
-          //   path: "/crm",
-          //   element: (
-          //     <ValidUser currentUser={currentUser}>
-          //       <ProtectedRoute role="User" module={8}>
-          //         <Suspense fallback={<Loader fullScreen />}>
-          //           {/* Wrapping MasterLayout in CRMLayout makes the header trigger */}
-          //           <CRMLayout>
-          //             <MasterLayout />
-          //           </CRMLayout>
-          //         </Suspense>
-          //       </ProtectedRoute>
-          //     </ValidUser>
-          //   ),
-          //   children: [
-          //     {
-          //       path: "dashboard",
-          //       element: (
-          //         <Suspense fallback={<Loader fullScreen />}>
-          //           <CRMPage />
-          //         </Suspense>
-          //       ),
-          //     },
-          //     {
-          //       path: "leads", // Add this so the "Leads" tab has a place to go
-          //       element: (
-          //         <div className="card p-10 m-5">
-          //           <h1>Leads Page here</h1>
-          //         </div>
-          //       ),
-          //     },
-          //   ],
-          // },
-
-          // 1. Lazy load the components
-          // const CRMInquiry = lazy(() => import("../modules/crm/inquiry/InquiryList"));
-          // const CRMInsights = lazy(() => import("../modules/crm/insights/Insights")); // Create later
-          // const CRMFollowUp = lazy(() => import("../modules/crm/followup/FollowUpList")); // Create later
 
           // 2. Add to your createBrowserRouter children array
           {
@@ -1216,7 +1141,8 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
             children: [
               { path: "insights", element: <div>Insights Page</div> },
               { path: "inquiry", element: <CRMInquiryPage /> }, // This is the page we just built
-              { path: "follow-up", element: <div>Follow-up Page</div> },
+              // { path: "follow-up", element: <div>Follow-up Page</div> },
+              { path: "follow-up", element: <CRMFollowupPage /> },
               { path: "invoice", element: <div>Invoice Page</div> },
               // { path: "", element: <Navigate to="inquiry" /> }, // Default tab
             ],

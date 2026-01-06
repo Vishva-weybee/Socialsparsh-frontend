@@ -9,6 +9,10 @@ const API_URL = (import.meta.env.VITE_REACT_APP_BASE_URL || "").replace(
 export const GET_INQUIRY_LIST = `${API_URL}/CRM/Inquiry/List`;
 export const CREATE_INQUIRY = `${API_URL}/CRM/Inquiry/Create`;
 export const GET_USER_CATEGORIES = `${API_URL}/WEB/UserCategory`;
+export const FETCH_FOLLOWUP_LIST = `${API_URL}/CRM/Followup/List`;
+export const CREATE_FOLLOWUP = `${API_URL}/CRM/Followup/Create`;
+export const TAKE_FOLLOWUP = `${API_URL}/CRM/Followup/Take`;
+export const UPDATE_FOLLOWUP = `${API_URL}/CRM/Followup/Update`;
 
 export interface Product {
   id: number;
@@ -63,5 +67,26 @@ export const extractAIData = async (description: string) => {
   const res = await axios.post(`${API_URL}/CRM/Inquiry/AI-Extract`, {
     description,
   });
+  return res.data;
+};
+
+export const fetchFollowupList = async (params: any) => {
+  const res = await axios.get(FETCH_FOLLOWUP_LIST, { params });
+  return res.data;
+};
+
+export const createFollowup = async (payload: any) => {
+  const res = await axios.post(CREATE_FOLLOWUP, payload);
+  return res.data;
+};
+
+export const takeFollowupApi = async (payload: any) => {
+  const res = await axios.post(TAKE_FOLLOWUP, payload);
+  return res.data;
+};
+
+// Ensure you also have this to fetch single followup data for pre-filling
+export const getFollowupById = async (id: number) => {
+  const res = await axios.get(`${API_URL}/CRM/Followup/${id}`); // Assuming you have a GET by ID
   return res.data;
 };
