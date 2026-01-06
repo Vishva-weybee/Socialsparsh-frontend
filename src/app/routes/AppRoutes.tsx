@@ -287,6 +287,14 @@ const CRMInquiryPage = lazy(
 const CRMFollowupPage = lazy(
   () => import("../components/pages/crm/followup/FollowupList")
 );
+
+const CRMInvoicePage = lazy(
+  () => import("../components/pages/crm/invoice/InvoiceList")
+);
+
+const CRMInsights = lazy(
+  () => import("../components/pages/crm/insights/CRMInsights")
+);
 /**
  * Base URL of the website.
  *
@@ -1139,11 +1147,12 @@ const AppRoutes: FC<Props> = ({ getLoginDetails }) => {
               </ValidUser>
             ),
             children: [
-              { path: "insights", element: <div>Insights Page</div> },
-              { path: "inquiry", element: <CRMInquiryPage /> }, // This is the page we just built
-              // { path: "follow-up", element: <div>Follow-up Page</div> },
+              // { path: "insights", element: <div>Insights Page</div> },
+              { path: "insights", element: <CRMInsights /> },
+              { path: "", element: <Navigate to="insights" /> },
+              { path: "inquiry", element: <CRMInquiryPage /> },
               { path: "follow-up", element: <CRMFollowupPage /> },
-              { path: "invoice", element: <div>Invoice Page</div> },
+              { path: "invoice", element: <CRMInvoicePage /> },
               // { path: "", element: <Navigate to="inquiry" /> }, // Default tab
             ],
           },

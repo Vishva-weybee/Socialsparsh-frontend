@@ -27,7 +27,7 @@ type Props = {
   filterParam?: string;
   extraButton?: ReactNode;
   showFooter?: boolean;
-  titleStyle?:string;
+  titleStyle?: string;
   backButtonPath?: string;
 };
 
@@ -59,7 +59,7 @@ const ItemListTable: React.FC<Props> = ({
   );
 
   async function updateList(item: any) {
-    updateItem && await updateItem({ isActive: !item.isActive }, item.id);
+    updateItem && (await updateItem({ isActive: !item.isActive }, item.id));
     await getListData(searchObj);
   }
 

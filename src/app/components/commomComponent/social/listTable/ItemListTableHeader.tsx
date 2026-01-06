@@ -55,14 +55,14 @@ const ItemListTableHeader: FC<props> = ({
           <option value="">All</option>
           {filterOptions.map((option: any) => {
             return (
-              <option value={option.id} key={option?.id}>{option[`${optionValue}`]}</option>
+              <option value={option.id} key={option?.id}>
+                {option[`${optionValue}`]}
+              </option>
             );
           })}
         </Form.Select>
       )}
-      <div className="d-flex">
-        {extraButton}
-      </div>
+      <div className="d-flex">{extraButton}</div>
     </div>
   );
 };

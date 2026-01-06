@@ -13,6 +13,10 @@ export const FETCH_FOLLOWUP_LIST = `${API_URL}/CRM/Followup/List`;
 export const CREATE_FOLLOWUP = `${API_URL}/CRM/Followup/Create`;
 export const TAKE_FOLLOWUP = `${API_URL}/CRM/Followup/Take`;
 export const UPDATE_FOLLOWUP = `${API_URL}/CRM/Followup/Update`;
+export const FETCH_BILL_LIST = `${API_URL}/CRM/Bill/List`;
+export const CREATE_BILL = `${API_URL}/CRM/Bill/Create`;
+export const CONVERT_ESTIMATE = `${API_URL}/CRM/Bill/Convert`;
+export const UPDATE_BILL_STATUS = `${API_URL}/CRM/Bill/UpdateStatus`;
 
 export interface Product {
   id: number;
@@ -88,5 +92,25 @@ export const takeFollowupApi = async (payload: any) => {
 // Ensure you also have this to fetch single followup data for pre-filling
 export const getFollowupById = async (id: number) => {
   const res = await axios.get(`${API_URL}/CRM/Followup/${id}`); // Assuming you have a GET by ID
+  return res.data;
+};
+
+export const fetchBillList = async (params: any) => {
+  const res = await axios.get(FETCH_BILL_LIST, { params });
+  return res.data;
+};
+
+export const createBillApi = async (payload: any) => {
+  const res = await axios.post(CREATE_BILL, payload);
+  return res.data;
+};
+
+export const convertToInvoiceApi = async (id: number) => {
+  const res = await axios.put(`${CONVERT_ESTIMATE}/${id}`);
+  return res.data;
+};
+
+export const fetchCRMInsights = async () => {
+  const res = await axios.get(`${API_URL}/CRM/Dashboard/Insights`);
   return res.data;
 };
